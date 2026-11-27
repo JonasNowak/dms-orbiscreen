@@ -1,0 +1,21 @@
+{
+  "$schema": "https://github.com/duxlabs-dev/dux-shell/raw/refs/heads/master/quickshell/PLUGINS/plugin-schema.json",
+  "id": "orbiscreen",
+  "name": "Orbiscreen",
+  "description": "Manage Orbiscreen virtual secondary displays from the bar: toggle streaming, resolution, refresh rate, bitrate, encoder, scale, rotation, and niri attachment side.",
+  "version": "1.0.0",
+  "author": "mueslon",
+  "license": "MIT",
+  "type": "composite",
+  "capabilities": ["dankbar-widget", "daemon"],
+  "components": {
+    "daemon": "./OrbiscreenDaemon.qml",
+    "widget": "./OrbiscreenWidget.qml"
+  },
+  "settings": "./OrbiscreenSettings.qml",
+  "startupCheck": "./StartupCheck.qml",
+  "icon": "monitor",
+  "requires_dms": ">=2.0.0",
+  "dependencies": ["python3"],
+  "permissions": ["settings_read", "settings_write", "process"]
+}
