@@ -27,8 +27,8 @@ PluginComponent {
     property string captureBackend: "auto"
     property string attachSide: "left"
     property string attachAlign: "center"
-    property string scale: "1.2"
-    property string transform: "normal"
+    property string displayScale: "1.2"
+    property string displayTransform: "normal"
     property bool showStatusText: false
 
     // --- Live status (written by the daemon) ---
@@ -157,8 +157,8 @@ PluginComponent {
         captureBackend = String(savedSetting("captureBackend", "auto"))
         attachSide = String(savedSetting("attachSide", "left"))
         attachAlign = String(savedSetting("attachAlign", "center"))
-        scale = String(savedSetting("scale", "1.2"))
-        transform = String(savedSetting("transform", "normal"))
+        displayScale = String(savedSetting("scale", "1.2"))
+        displayTransform = String(savedSetting("transform", "normal"))
         showStatusText = savedSetting("showStatusText", false) === true
     }
 
@@ -642,12 +642,12 @@ PluginComponent {
                     DDropdown {
                         width: parent.width
                         text: "Scale"
-                        currentValue: root.scale
+                        currentValue: root.displayScale
                         options: root.scaleOptions
                         optionValues: root.scaleValues
                         downKeyOpens: false
                         onValueChanged: newVal => {
-                            root.scale = newVal
+                            root.displayScale = newVal
                             root.saveSetting("scale", newVal)
                         }
                     }
@@ -655,12 +655,12 @@ PluginComponent {
                     DDropdown {
                         width: parent.width
                         text: "Rotation"
-                        currentValue: root.transform
+                        currentValue: root.displayTransform
                         options: root.transformOptions
                         optionValues: root.transformValues
                         downKeyOpens: false
                         onValueChanged: newVal => {
-                            root.transform = newVal
+                            root.displayTransform = newVal
                             root.saveSetting("transform", newVal)
                         }
                     }
