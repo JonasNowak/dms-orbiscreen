@@ -255,6 +255,43 @@ PluginComponent {
         }
     }
 
+    component SideSlot: Rectangle {
+        id: slot
+        required property string sideId
+        required property string label
+        required property string selectedSide
+        required property bool active
+        signal picked(string side)
+        readonly property bool isSelected: selectedSide === sideId
+
+        radius: Theme.cornerRadius
+        color: isSelected
+            ? (active ? Theme.primary : Theme.surfaceContainerHighest)
+            : (slotArea.containsMouse ? Theme.surfaceHover : Theme.surfaceContainerHigh)
+        border.width: isSelected ? 2 : 1
+        border.color: isSelected
+            ? (active ? Theme.primary : Theme.outline)
+            : Theme.outlineVariant
+
+        StyledText {
+            anchors.centerIn: parent
+            text: slot.label
+            font.pixelSize: Theme.fontSizeSmall - 1
+            font.weight: slot.isSelected ? Font.Bold : Font.Medium
+            color: slot.isSelected
+                ? (slot.active ? Theme.primaryText : Theme.surfaceText)
+                : Theme.surfaceVariantText
+        }
+
+        MouseArea {
+            id: slotArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: slot.picked(slot.sideId)
+        }
+    }
+
     // --- Interactive side-attachment selector diagram ---
     component SideAttachmentMap: Item {
         id: mapRoot
@@ -265,58 +302,30 @@ PluginComponent {
         property bool active: root.daemonRunning
         signal sideSelected(string side)
 
-        component SideSlot: Rectangle {
-            id: slot
-            required property string sideId
-            required property string label
-            readonly property bool isSelected: mapRoot.selectedSide === sideId
-
-            radius: Theme.cornerRadius
-            color: isSelected
-                ? (mapRoot.active ? Theme.primary : Theme.surfaceContainerHighest)
-                : (slotArea.containsMouse ? Theme.surfaceHover : Theme.surfaceContainerHigh)
-            border.width: isSelected ? 2 : 1
-            border.color: isSelected
-                ? (mapRoot.active ? Theme.primary : Theme.outline)
-                : Theme.outlineVariant
-
-            StyledText {
-                anchors.centerIn: parent
-                text: slot.label
-                font.pixelSize: Theme.fontSizeSmall - 1
-                font.weight: slot.isSelected ? Font.Bold : Font.Medium
-                color: slot.isSelected
-                    ? (mapRoot.active ? Theme.primaryText : Theme.surfaceText)
-                    : Theme.surfaceVariantText
-            }
-
-            MouseArea {
-                id: slotArea
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: mapRoot.sideSelected(slot.sideId)
-            }
-        }
-
         // Top slot
         SideSlot {
             sideId: "top"
             label: "Top"
+            selectedSide: mapRoot.selectedSide
+            active: mapRoot.active
             width: 84
             height: 26
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
+            onPicked: side => mapRoot.sideSelected(side)
         }
 
         // Bottom slot
         SideSlot {
             sideId: "bottom"
             label: "Bottom"
+            selectedSide: mapRoot.selectedSide
+            active: mapRoot.active
             width: 84
             height: 26
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
+            onPicked: side => mapRoot.sideSelected(side)
         }
 
         // Center primary display
@@ -353,22 +362,28 @@ PluginComponent {
         SideSlot {
             sideId: "left"
             label: "Left"
+            selectedSide: mapRoot.selectedSide
+            active: mapRoot.active
             width: 66
             height: 54
             anchors.right: primaryBox.left
             anchors.rightMargin: 8
             anchors.verticalCenter: primaryBox.verticalCenter
+            onPicked: side => mapRoot.sideSelected(side)
         }
 
         // Right slot
         SideSlot {
             sideId: "right"
             label: "Right"
+            selectedSide: mapRoot.selectedSide
+            active: mapRoot.active
             width: 66
             height: 54
             anchors.left: primaryBox.right
             anchors.leftMargin: 8
             anchors.verticalCenter: primaryBox.verticalCenter
+            onPicked: side => mapRoot.sideSelected(side)
         }
     }
 
